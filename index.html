@@ -12,12 +12,12 @@
 <meta property="og:description" content="Orçamentos profissionais em poucos toques, direto do telemóvel.">
 <meta property="og:image" content="img/pdf-orcamento.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="preload" as="image" href="img/app-demo-poster.webp">
 <style>
 :root{
-  --navy:#0F1B2D;--navy-2:#16263F;--navy-3:#1F3352;--ink:#0F1B2D;--ink-2:#46526A;--muted:#6B7891;
-  --bg:#F6F4F0;--paper:#fff;--line:#E5E1D8;--orange:#F26A1B;--orange-d:#D4550C;--orange-l:#FFF1E8;--ok:#1E9E5A;
+  --navy:#0F1B2D;--navy-2:#16263F;--navy-3:#1F3352;--ink:#0F1B2D;--ink-2:#46526A;--muted:#5A6579;
+  --bg:#F6F4F0;--paper:#fff;--line:#E5E1D8;--orange:#F26A1B;--orange-d:#B8490A;--orange-b:#C2500C;--orange-l:#FFF1E8;--ok:#1E9E5A;
   --r-sm:10px;--r:16px;--r-lg:26px;
   --h1:clamp(2rem,1.3rem + 3.4vw,4.1rem);--h2:clamp(1.75rem,1.25rem + 2.2vw,2.9rem);--lead:clamp(1.02rem,.96rem + .3vw,1.2rem);
   --wrap:1160px;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;
@@ -37,8 +37,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 
 /* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:14px;font:800 17px/1.1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:transform .15s,box-shadow .15s,background .15s;text-align:center}
-.btn-main{background:var(--orange);color:#fff;box-shadow:0 10px 28px -8px rgba(242,106,27,.7),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn-main:hover{background:var(--orange-d);transform:translateY(-1px)}
+.btn-main{background:var(--orange-b);color:#fff;box-shadow:0 10px 28px -8px rgba(242,106,27,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-main:hover{background:#B2470A;transform:translateY(-1px)}
 .btn-main:active{transform:translateY(1px)}
 .btn svg{width:20px;height:20px;flex:none}
 .btn-block{width:100%}
