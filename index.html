@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orçamento na Hora · Orçamentos profissionais em poucos toques</title>
+<meta name="claude:search" content="Página de vendas de uma app de orçamentos para profissionais da construção, focada em telemóvel. Mostra mockups de iPhone com a app, um exemplo de orçamento em PDF, passos de uso, funcionalidades, oferta com preço e perguntas frequentes. Landing page de produto digital com botão de compra fixo.">
+<meta name="description" content="App de orçamentos para pedreiros, pintores, eletricistas e outros profissionais da construção em Portugal. PDF profissional com IVA, enviado pelo WhatsApp. Pagamento único.">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="icon" href="favicon-32.png">
+<meta property="og:title" content="Orçamento na Hora">
+<meta property="og:description" content="Orçamentos profissionais em poucos toques, direto do telemóvel.">
+<meta property="og:image" content="img/pdf-orcamento.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/app-demo-poster.webp">
+<style>
+:root{
+  --navy:#0F1B2D;--navy-2:#16263F;--navy-3:#1F3352;--ink:#0F1B2D;--ink-2:#46526A;--muted:#6B7891;
+  --bg:#F6F4F0;--paper:#fff;--line:#E5E1D8;--orange:#F26A1B;--orange-d:#D4550C;--orange-l:#FFF1E8;--ok:#1E9E5A;
+  --r-sm:10px;--r:16px;--r-lg:26px;
+  --h1:clamp(2rem,1.3rem + 3.4vw,4.1rem);--h2:clamp(1.75rem,1.25rem + 2.2vw,2.9rem);--lead:clamp(1.02rem,.96rem + .3vw,1.2rem);
+  --wrap:1160px;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.03em;line-height:1.04;font-weight:800}
+h2{font-size:var(--h2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-d)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+.lead{font-size:var(--lead);color:var(--ink-2)}
+section{padding:clamp(64px,9vw,120px) 0}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:14px;font:800 17px/1.1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:transform .15s,box-shadow .15s,background .15s;text-align:center}
+.btn-main{background:var(--orange);color:#fff;box-shadow:0 10px 28px -8px rgba(242,106,27,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-main:hover{background:var(--orange-d);transform:translateY(-1px)}
+.btn-main:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-block{width:100%}
+.micro{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.micro span{display:inline-flex;align-items:center;gap:6px}
+.micro svg{width:15px;height:15px;color:var(--ok)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* topo */
+.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font:800 17px var(--disp);letter-spacing:-.02em;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top .pill{font-size:12.5px;font-weight:700;color:#C9D3E3;border:1px solid rgba(255,255,255,.16);padding:7px 12px;border-radius:999px}
+
+/* HERO */
+.hero{background:radial-gradient(800px 480px at 80% 0%,#27406A 0,transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(242,106,27,.18),transparent 60%),var(--navy);color:#fff;padding:96px 0 0;position:relative;z-index:2;overflow-x:clip}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(to bottom,#000,transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;gap:24px;position:relative;z-index:1}
+.hero-copy{text-align:center;max-width:640px;margin:0 auto}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#DCE4F0;margin-bottom:18px}
+.hero .tag b{color:var(--orange)}
+.hero h1{font-size:var(--h1)}
+.hero h1 em{font-style:normal;color:var(--orange);white-space:nowrap}
+.hero .lead{color:#B9C5D8;margin:14px auto 22px;max-width:520px}
+.hero .micro{color:#93A1B8}
+.hero .micro svg{color:#4ADE80}
+
+/* palco do telemóvel */
+.stage{position:relative;max-width:420px;width:100%;margin:0 auto;padding:0 10px}
+.phone{position:relative;width:76%;max-width:290px;margin:0 auto;border-radius:15%/7%;padding:3.4%;background:linear-gradient(145deg,#2A2F3A,#0A0C11 45%,#1A1E27);
+  box-shadow:inset 0 0 0 1.5px #4A505C,inset 0 0 0 4px #101319,0 50px 90px -30px rgba(0,0,0,.65),0 18px 30px -18px rgba(0,0,0,.5)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;background:linear-gradient(#3A3F4A,#1A1D24);border-radius:2px}
+.phone::before{right:-3px;top:26%;height:13%}
+.phone::after{left:-3px;top:20%;height:18%;box-shadow:0 -60% 0 -0px transparent}
+.phone .scr{position:relative;aspect-ratio:390/844;border-radius:12%/5.6%;overflow:hidden;background:#0F1B2D;display:flex;flex-direction:column;container-type:inline-size}
+.phone .sb{flex:0 0 auto;height:12cqw;display:flex;align-items:center;justify-content:space-between;padding:1.5cqw 8cqw 0 9cqw;color:#fff;font:700 4.1cqw/1 -apple-system,'SF Pro Text',var(--body)}
+.phone .sb svg{height:3.4cqw;width:auto;margin-left:1.4cqw}
+.phone .island{position:absolute;top:2.6cqw;left:50%;transform:translateX(-50%);width:30cqw;height:8.6cqw;background:#000;border-radius:5cqw;z-index:2}
+.phone .scr img,.phone .scr video{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;display:block}
+.phone .scr::after{content:"";position:absolute;bottom:2cqw;left:50%;transform:translateX(-50%);width:34cqw;height:1.3cqw;border-radius:1cqw;background:rgba(15,27,45,.55)}
+.hero .stage{margin-bottom:0}
+.hero-cta{max-width:440px;width:100%;margin:6px auto 0;position:relative;z-index:1;text-align:center}
+.hero{padding-bottom:44px}
+.float{opacity:0;transform:translateY(12px) scale(.92);transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.float.on{opacity:1;transform:none}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 18px 40px -12px rgba(9,18,34,.45);padding:11px 13px;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.3;z-index:3}
+.float b{display:block;font-size:13.5px}
+.float small{color:var(--muted);font-weight:600}
+.float .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.float .ic svg{width:19px;height:19px}
+.f-pdf{left:0;top:30%}
+.f-pdf .ic{background:var(--orange-l);color:var(--orange)}
+.f-wa{right:0;top:58%;max-width:210px}
+.f-wa .ic{background:#E7F8EE;color:#1FAA59}
+.f-wa .ic,.f-pdf .ic{flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .phone{animation:rise .9s .1s both cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* faixa de factos */
+.facts{position:relative;z-index:1;background:var(--paper);border-bottom:1px solid var(--line);padding:34px 0}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;max-width:900px;margin:0 auto}
+.facts li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.35}
+.facts li svg{width:22px;height:22px;color:var(--orange);flex:none}
+.facts li b{display:block;color:var(--ink);font-size:15px}
+@media(min-width:820px){.facts ul{grid-template-columns:repeat(4,1fr)}}
+
+/* dores */
+.pains .head{max-width:640px;margin-bottom:34px}
+.pains h2{margin:12px 0}
+.pain-grid{display:grid;gap:14px}
+.pain{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.pain .n{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 18px var(--disp)}
+.pain h3{font-size:19px;margin-bottom:6px;letter-spacing:-.02em}
+.pain p{color:var(--ink-2);font-size:15px}
+@media(min-width:820px){.pain-grid{grid-template-columns:repeat(3,1fr)}.pain{grid-template-columns:1fr}}
+.turn{margin-top:30px;background:var(--orange-l);border-left:4px solid var(--orange);padding:18px 20px;border-radius:0 var(--r) var(--r) 0;font-weight:700;font-size:16.5px}
+
+/* passos */
+.how{background:var(--navy);color:#fff}
+.how .eyebrow{color:var(--orange)}
+.how h2{margin:12px 0 10px;max-width:640px}
+.how .lead{color:#AAB7CB;max-width:560px}
+.steps{display:grid;gap:40px;margin-top:46px}
+.step{display:grid;gap:22px;align-items:center}
+.step .txt .k{font:800 13px var(--body);letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+.step h3{font-size:clamp(1.45rem,1.2rem + 1vw,2rem);margin:8px 0 10px}
+.step p{color:#AAB7CB;max-width:440px}
+.step .phone{width:66%;max-width:260px}
+.step ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.step li{display:flex;gap:8px;color:#DCE4F0;font-size:15px}
+.step li svg{width:18px;height:18px;color:#4ADE80;flex:none;margin-top:3px}
+@media(min-width:860px){.step{grid-template-columns:1fr 1fr;gap:60px}.step:nth-child(even) .txt{order:2}}
+
+/* exemplo de orçamento */
+.example .wrap{display:grid;gap:34px;align-items:center}
+.example h2{margin:12px 0}
+.paper{position:relative;max-width:520px;margin:0 auto;width:100%}
+.paper img{width:100%;height:auto;border-radius:10px;box-shadow:0 30px 60px -24px rgba(15,27,45,.45),0 0 0 1px rgba(15,27,45,.06)}
+.paper .stamp{position:absolute;right:-6px;top:-14px;background:var(--ok);color:#fff;font:800 13px var(--body);padding:9px 14px;border-radius:999px;transform:rotate(4deg);box-shadow:0 10px 20px -8px rgba(30,158,90,.6);display:flex;gap:6px;align-items:center}
+.paper .stamp svg{width:16px;height:16px}
+.checks{list-style:none;display:grid;gap:12px;margin-top:20px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.checks li .ck{width:26px;height:26px;border-radius:8px;background:var(--orange-l);color:var(--orange);display:grid;place-items:center;flex:none}
+.checks li .ck svg{width:15px;height:15px}
+.checks b{display:block}
+.checks span{color:var(--ink-2);font-size:14.5px}
+@media(min-width:900px){.example .wrap{grid-template-columns:1.05fr 1fr;gap:70px}}
+
+/* bento */
+.feat{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat h2{margin:12px 0 34px;max-width:680px}
+.bento{display:grid;gap:14px}
+.cell{border-radius:var(--r-lg);padding:24px;background:var(--bg);border:1px solid var(--line);position:relative;overflow:hidden}
+.cell h3{font-size:21px;letter-spacing:-.02em;margin:12px 0 6px}
+.cell p{color:var(--ink-2);font-size:15px}
+.cell .ico{width:44px;height:44px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;color:var(--orange)}
+.cell .ico svg{width:22px;height:22px}
+.cell.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cell.dark p{color:#AAB7CB}.cell.dark .ico{background:var(--navy-3);border-color:var(--navy-3)}
+.cell.big{display:grid;gap:18px}
+.b-phone{width:70%;max-width:250px;margin:0 auto 24px}
+
+.cell.big .shot{border-radius:16px;overflow:hidden;max-height:300px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.cell.big .shot img{width:100%}
+.ivas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ivas span{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.trades{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.trades span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--navy-3);color:#DCE4F0}
+@media(min-width:860px){.bento{grid-template-columns:repeat(6,1fr)}.c1{grid-column:span 4;grid-row:span 2}.c2{grid-column:span 2}.c3{grid-column:span 2}.c4{grid-column:span 3}.c5{grid-column:span 3}
+  .cell.big{grid-template-columns:1fr 1fr;align-items:end}.b-phone{width:70%;max-width:250px;margin:0 auto 24px}
+
+.cell.big .shot{max-height:420px}}
+
+/* oferta */
+.offer .wrap{max-width:560px}
+.offer .head{text-align:center;margin-bottom:28px}
+.offer h2{margin:12px 0 10px}
+.card{background:var(--paper);border-radius:var(--r-lg);box-shadow:0 30px 70px -30px rgba(15,27,45,.35),0 0 0 1px var(--line);overflow:hidden}
+.card .bar{background:var(--navy);color:#fff;padding:20px 24px;display:flex;align-items:center;gap:14px}
+.card .bar img{width:48px;height:48px;border-radius:12px}
+.card .bar b{font:800 20px var(--disp);letter-spacing:-.02em;display:block}
+.card .bar small{color:#AAB7CB;font-weight:600}
+.card .body{padding:24px}
+.inc{list-style:none;display:grid;gap:12px}
+.inc li{display:flex;gap:12px;font-size:15.5px;align-items:flex-start}
+.inc li svg{width:20px;height:20px;color:var(--ok);flex:none;margin-top:2px}
+.inc .bonus{background:var(--orange-l);border-radius:12px;padding:12px 14px;margin-top:4px}
+.inc .bonus svg{color:var(--orange)}
+.inc .bonus em{font-style:normal;font:800 11px var(--body);letter-spacing:.1em;color:var(--orange-d);display:block;margin-bottom:2px}
+.price{text-align:center;padding:22px 0 18px;border-top:1px dashed var(--line);margin-top:22px}
+.price .old{color:var(--muted);font-weight:600;font-size:14.5px}
+.price .now{font:800 clamp(3.2rem,2.6rem + 3vw,4.2rem)/1 var(--disp);letter-spacing:-.04em;margin:6px 0}
+.price .now sup{font-size:.45em;vertical-align:.9em;margin-left:4px}
+.price .per{font-weight:700;color:var(--ok);font-size:14.5px}
+.guar{display:flex;gap:14px;align-items:center;margin-top:20px;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.guar .seal{width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none;font:800 11px/1.05 var(--body);text-align:center;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--orange)}
+.guar .seal b{font:800 20px var(--disp);display:block}
+.guar p{font-size:14px;color:var(--ink-2)}
+.guar p strong{color:var(--ink)}
+.pay{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pay span{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:#fff}
+
+/* FAQ */
+.faq .wrap{max-width:760px}
+.faq h2{margin:12px 0 26px}
+details.q{border-bottom:1px solid var(--line)}
+details.q summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:800;font-size:16.5px;position:relative}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details.q[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details.q p{padding:0 0 20px;color:var(--ink-2)}
+
+/* final */
+.final{background:radial-gradient(700px 400px at 50% 0%,#27406A,transparent 70%),var(--navy);color:#fff;text-align:center}
+.final h2{max-width:720px;margin:0 auto 14px}
+.final .lead{color:#AAB7CB;max-width:520px;margin:0 auto 28px}
+.final .btn{max-width:420px;width:100%}
+.final .micro{color:#93A1B8}.final .micro svg{color:#4ADE80}
+footer{background:#0A1422;color:#7F8DA4;font-size:13px;padding:30px 0 120px;text-align:center;line-height:1.7}
+footer a{color:#AAB7CB}
+
+/* barra fixa */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 30px -12px rgba(15,27,45,.25)}
+.sticky.show{transform:none}
+.sticky .p{line-height:1.15;white-space:nowrap}
+.sticky .p b{font:800 22px var(--disp);letter-spacing:-.03em;display:block}
+.sticky .p small{font-size:11.5px;color:var(--muted);font-weight:700}
+.sticky .btn{flex:1;min-height:52px;font-size:16px;padding:0 16px}
+@media(min-width:860px){.sticky{left:50%;right:auto;bottom:18px;transform:translate(-50%,160%);border-radius:18px;border:1px solid var(--line);width:520px}.sticky.show{transform:translate(-50%,0)}footer{padding-bottom:40px}}
+
+/* desktop hero */
+@media(min-width:960px){
+  .hero{padding-top:120px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;grid-template-areas:'copy stage' 'cta stage';align-items:center;gap:0 40px}
+  .hero-copy{grid-area:copy;align-self:end}.hero .stage{grid-area:stage}.hero-cta{grid-area:cta;align-self:start;margin:0;text-align:left}
+  .hero{padding-bottom:70px}
+  .hero-copy{text-align:left;margin:0}
+  .hero .lead{margin-left:0}
+  .hero .micro{justify-content:flex-start}
+  .hero-cta{max-width:440px}
+}
+@media(max-width:600px){.hero .tag{display:none}.hero{padding-top:84px}.hero .micro{font-size:12.5px;gap:4px 12px}}
+@media(max-width:420px){.top .pill{display:none}}
+@media(max-width:380px){.float{font-size:12px;padding:9px 10px}.float .ic{width:30px;height:30px}.f-wa{max-width:180px}}
+.reveal{opacity:1}
+@media (prefers-reduced-motion:no-preference){.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.js .reveal.in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 8.2a4 4 0 1 1 0 7.6c-2.2 0-4-2-6.2-3.8-2.2-1.8-4-3.8-6.2-3.8a4 4 0 1 0 0 7.6c2.2 0 4-2 6.2-3.8 2.2-1.8 4-3.8 6.2-3.8z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5"/><circle cx="12" cy="20" r="1"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="logo.svg" alt="">Orçamento na Hora</a>
+</div></header>
+
+<section class="hero" aria-label="Apresentação"><div class="wrap">
+  <div class="hero-copy">
+    <span class="tag">Para pedreiros, pintores, eletricistas <b>e mais</b></span>
+    <h1>Orçamentos profissionais em <em>2 minutos</em>, no telemóvel.</h1>
+    <p class="lead">Tocas nos trabalhos, a app faz as contas e o IVA, e o cliente recebe um PDF com o teu nome pelo WhatsApp.</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.8c1.3 0 2.4.5 3.3 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.3 1.4C5.6 6.8 6.7 6.3 8 6.3zm0 3.8c.5 0 .9.2 1.3.5L8 12 6.7 10.6c.4-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" opacity=".5"/></svg></span></div><i class="island"></i><video id="demo" autoplay muted loop playsinline preload="auto" poster="img/app-demo-poster.webp" aria-label="Demonstração da app: criar um orçamento e enviar o PDF"><source src="img/app-demo.mp4" type="video/mp4"></video></div></div>
+    <div class="float f-pdf"><span class="ic"><svg><use href="#doc"/></svg></span><div><b>ORC-2026-047</b><small>PDF pronto · 987,92 €</small></div></div>
+    <div class="float f-wa"><span class="ic"><svg><use href="#wa"/></svg></span><div><b>Carla Santos</b><small>“Aceito! Quando podem começar?”</small></div></div>
+  </div>
+  <div class="hero-cta">
+      <a class="btn btn-main btn-block" href="#oferta" data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
+      <div class="micro"><span><svg><use href="#ck"/></svg>Pagamento único</span><span><svg><use href="#ck"/></svg>Sem mensalidades</span><span><svg><use href="#ck"/></svg>Garantia de 15 dias</span></div>
+    </div>
+
+</div></section>
+
+<div class="facts"><div class="wrap"><ul>
+  <li><svg><use href="#flag"/></svg><div><b>IVA calculado</b>23%, 6%, autoliquidação ou isento</div></li>
+  <li><svg><use href="#wa"/></svg><div><b>Envio pelo WhatsApp</b>PDF direto para o cliente</div></li>
+  <li><svg><use href="#doc"/></svg><div><b>Orçamentos ilimitados</b>Sem limite por mês</div></li>
+  <li><svg><use href="#infinity"/></svg><div><b>Pagas uma vez</b>E usas para sempre</div></li>
+</ul></div></div>
+
+<section class="pains"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">O problema</span><h2>Fazer bem a obra já não chega para ganhar o cliente.</h2>
+  <p class="lead">O cliente pede vários orçamentos e muitas vezes fica com quem responde primeiro e passa mais confiança.</p></div>
+  <div class="pain-grid">
+    <div class="pain reveal"><span class="n">1</span><div><h3>Orçamento só à noite</h3><p>Depois de um dia inteiro de obra, ainda tens de fazer contas no caderno. O cliente espera dois ou três dias.</p></div></div>
+    <div class="pain reveal"><span class="n">2</span><div><h3>Papel rabiscado ou mensagem solta</h3><p>Um valor atirado no WhatsApp parece improviso. O cliente desconfia e vai pedir mais orçamentos.</p></div></div>
+    <div class="pain reveal"><span class="n">3</span><div><h3>Contas e IVA à mão</h3><p>Esqueces um material ou enganas-te no IVA, e o lucro da obra perde-se nos pormenores.</p></div></div>
+  </div>
+  <p class="turn reveal">Com o Orçamento na Hora, o orçamento sai antes de voltares para a carrinha. Com o teu nome, as contas certas e o IVA certo.</p>
+</div></section>
+
+<section class="how" id="como"><div class="wrap">
+  <span class="eyebrow">Como funciona</span><h2>Três passos. Nenhuma conta à mão.</h2>
+  <p class="lead">Configuras os teus preços uma vez. Depois, cada orçamento é tocar, rever e enviar.</p>
+  <div class="steps">
+    <div class="step reveal"><div class="txt"><span class="k">Passo 1</span><h3>Toca nos trabalhos que vais fazer</h3><p>A app já vem com os trabalhos de cada ofício. Tocas, pões a quantidade e o teu preço entra sozinho.</p>
+      <ul><li><svg><use href="#ck"/></svg>Pedreiro, pintor e eletricista no mesmo orçamento</li><li><svg><use href="#ck"/></svg>Mão de obra e materiais separados</li></ul></div>
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.8c1.3 0 2.4.5 3.3 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.3 1.4C5.6 6.8 6.7 6.3 8 6.3zm0 3.8c.5 0 .9.2 1.3.5L8 12 6.7 10.6c.4-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" opacity=".5"/></svg></span></div><i class="island"></i><img src="img/app-editor.webp" alt="Editor de orçamento com trabalhos e preços" loading="lazy" width="410" height="797"></div></div></div>
+    <div class="step reveal"><div class="txt"><span class="k">Passo 2</span><h3>A app faz as contas e o IVA</h3><p>Subtotal, desconto, IVA a 23% ou 6% e total, tudo calculado na hora. A app avisa se os materiais passarem dos 20% que a taxa de 6% permite.</p>
+      <ul><li><svg><use href="#ck"/></svg>Condições de pagamento já escritas</li><li><svg><use href="#ck"/></svg>Validade e prazo da obra</li></ul></div>
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.8c1.3 0 2.4.5 3.3 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.3 1.4C5.6 6.8 6.7 6.3 8 6.3zm0 3.8c.5 0 .9.2 1.3.5L8 12 6.7 10.6c.4-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" opacity=".5"/></svg></span></div><i class="island"></i><img src="img/app-total.webp" alt="Totais do orçamento com IVA calculado" loading="lazy" width="410" height="797"></div></div></div>
+    <div class="step reveal"><div class="txt"><span class="k">Passo 3</span><h3>Envias o PDF pelo WhatsApp</h3><p>Um toque e o cliente recebe um orçamento com o teu nome, NIF e contactos. Quando ele aceitar, marcas como aceite e acompanhas tudo no ecrã inicial.</p>
+      <ul><li><svg><use href="#ck"/></svg>PDF com aspeto de empresa grande</li><li><svg><use href="#ck"/></svg>Aceites e em aberto de cada mês</li></ul></div>
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.8c1.3 0 2.4.5 3.3 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.3 1.4C5.6 6.8 6.7 6.3 8 6.3zm0 3.8c.5 0 .9.2 1.3.5L8 12 6.7 10.6c.4-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" opacity=".5"/></svg></span></div><i class="island"></i><img src="img/app-inicio.webp" alt="Ecrã inicial com o resumo do mês" loading="lazy" width="410" height="797"></div></div></div>
+  </div>
+</div></section>
+
+<section class="example"><div class="wrap">
+  <div class="paper reveal"><img src="img/pdf-orcamento.webp" alt="Exemplo de orçamento em PDF para remodelação de casa de banho" loading="lazy" width="1400" height="1187"><span class="stamp"><svg><use href="#ck"/></svg>Gerado pela app</span></div>
+  <div class="reveal"><span class="eyebrow">O que o cliente recebe</span><h2>Um orçamento que ajuda a fechar negócio.</h2>
+    <p class="lead">Exemplo de um PDF gerado pela app para uma remodelação de casa de banho.</p>
+    <ul class="checks">
+      <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>O teu nome e logótipo no topo</b><span>NIF, contactos e alvará, se tiveres.</span></div></li>
+      <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>Trabalhos e materiais claros</b><span>O cliente percebe o que está a pagar.</span></div></li>
+      <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>IVA certo, com a nota legal</b><span>Incluindo a verba 2.27 para remodelações a 6%.</span></div></li>
+      <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>Condições e IBAN</b><span>Adjudicação, pagamento e validade sem esquecimentos.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="feat"><div class="wrap">
+  <span class="eyebrow">Tudo o que precisas</span><h2>Simples para quem está na obra. Completo como um escritório.</h2>
+  <div class="bento">
+    <div class="cell c1 big dark reveal"><div><span class="ico"><svg><use href="#tag"/></svg></span><h3>Os teus preços, sempre à mão</h3><p>Guardas o preço de cada trabalho uma vez. Em cada orçamento, um toque e já está. Vem pronto para 8 ofícios.</p>
+      <div class="trades"><span>Pedreiro</span><span>Pintor</span><span>Eletricista</span><span>Canalizador</span><span>Pladur</span><span>Ladrilhador</span><span>Carpinteiro</span><span>Faz-tudo</span></div></div>
+      <div class="phone b-phone"><div class="scr"><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.8c1.3 0 2.4.5 3.3 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.3 1.4C5.6 6.8 6.7 6.3 8 6.3zm0 3.8c.5 0 .9.2 1.3.5L8 12 6.7 10.6c.4-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" opacity=".5"/></svg></span></div><i class="island"></i><img src="img/app-precos.webp" alt="Ecrã com os preços guardados de cada trabalho" loading="lazy" width="410" height="797"></div></div></div>
+    <div class="cell c2 reveal"><span class="ico"><svg><use href="#percent"/></svg></span><h3>IVA sem dores de cabeça</h3><p>Escolhes o regime e a app explica quando se aplica.</p><div class="ivas"><span>23%</span><span>6%</span><span>Autoliquidação</span><span>Art. 53.º</span></div></div>
+    <div class="cell c3 reveal"><span class="ico"><svg><use href="#gift"/></svg></span><h3>Vários ofícios no mesmo orçamento</h3><p>Pedreiro, pintura e eletricidade juntos, cada um com os seus trabalhos.</p></div>
+    <div class="cell c4 reveal"><span class="ico"><svg><use href="#chart"/></svg></span><h3>Sabes quanto vais faturar</h3><p>Aceites, em aberto e taxa de aceitação de cada mês, no ecrã inicial.</p></div>
+    <div class="cell c5 reveal"><span class="ico"><svg><use href="#phone"/></svg></span><h3>Sem instalar nada da loja</h3><p>Abres o link no telemóvel e pões no ecrã inicial. Funciona em iPhone e Android.</p></div>
+  </div>
+</div></section>
+
+<section class="offer" id="oferta"><div class="wrap">
+  <div class="head"><span class="eyebrow">Acesso vitalício</span><h2>Paga-se com o primeiro orçamento aceite.</h2><p class="lead">Sem mensalidades e sem créditos por pedido. Pagas uma vez e é teu.</p></div>
+  <div class="card reveal">
+    <div class="bar"><img src="logo.svg" alt=""><div><b>Orçamento na Hora</b><small>App completa · iPhone e Android</small></div></div>
+    <div class="body">
+      <ul class="inc">
+        <li><svg><use href="#ck"/></svg><span><b>Orçamentos ilimitados</b> em PDF, com o teu nome</span></li>
+        <li><svg><use href="#ck"/></svg><span><b>Envio direto pelo WhatsApp</b></span></li>
+        <li><svg><use href="#ck"/></svg><span><b>IVA calculado</b> no regime que escolheres</span></li>
+        <li><svg><use href="#ck"/></svg><span><b>Clientes e resumo do mês</b> sempre organizados</span></li>
+        <li><svg><use href="#ck"/></svg><span><b>Sem instalar nada da loja</b>, abre no navegador</span></li>
+        <li class="bonus"><svg><use href="#gift"/></svg><span><em>BÓNUS</em><b>Tabela de trabalhos para 8 ofícios</b>, pronta a usar com os teus preços</span></li>
+        <li class="bonus"><svg><use href="#gift"/></svg><span><em>BÓNUS</em><b>Condições de pagamento prontas</b>: 50/50, por fases ou no fim</span></li>
+      </ul>
+      <div class="price">
+        <div class="old">Pagamento único, acesso para sempre</div>
+        <div class="now">19<sup>€</sup></div>
+        <div class="per">Menos do que uma hora do teu trabalho</div>
+      </div>
+      <a class="btn btn-main btn-block" href="#" data-checkout data-cta>Quero o Orçamento na Hora<svg><use href="#arrow"/></svg></a>
+      <div class="guar"><div class="seal"><span><b>15</b>DIAS</span></div><p><strong>Garantia de 15 dias.</strong> Experimenta a app. Se não for para ti, pedes o reembolso e recebes o valor de volta.</p></div>
+    </div>
+  </div>
+  <p class="micro" style="margin-top:18px"><span><svg><use href="#lock"/></svg>Pagamento seguro pela Hotmart</span><span><svg><use href="#ck"/></svg>Acesso imediato por e-mail</span></p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <span class="eyebrow">Perguntas frequentes</span><h2>Antes de comprares</h2>
+  <details class="q"><summary>Preciso de perceber de tecnologia?</summary><p>Não. Se usas o WhatsApp, usas a app. Na primeira entrada há um passo a passo de 2 minutos que te mostra tudo.</p></details>
+  <details class="q"><summary>Funciona no meu telemóvel?</summary><p>Sim, em iPhone e Android. Abres o link no navegador e adicionas ao ecrã inicial, como um atalho.</p></details>
+  <details class="q"><summary>É uma mensalidade?</summary><p>Não. Pagas 19 € uma vez e tens acesso para sempre, com orçamentos ilimitados.</p></details>
+  <details class="q"><summary>Faço vários ofícios. Dá para tudo?</summary><p>Dá. Escolhes todos os ofícios que fazes e podes juntar trabalhos de pedreiro, pintura e eletricidade no mesmo orçamento.</p></details>
+  <details class="q"><summary>E o IVA? Estou isento.</summary><p>Escolhes o regime em cada orçamento: 23%, 6% para remodelações de habitação, autoliquidação, isenção pelo artigo 53.º ou sem IVA. Em caso de dúvida sobre qual se aplica a ti, confirma com o teu contabilista.</p></details>
+  <details class="q"><summary>Onde ficam os meus orçamentos?</summary><p>No teu telemóvel, só teus. Podes fazer uma cópia de segurança e guardá-la no WhatsApp ou no e-mail.</p></details>
+  <details class="q"><summary>Como recebo o acesso?</summary><p>Logo após o pagamento recebes um e-mail com o link. Entras com o e-mail da compra e começas a usar.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>O próximo cliente vai pedir orçamento. Responde primeiro.</h2>
+  <p class="lead">Começa hoje por 19 €, pagos uma única vez. Tens 15 dias de garantia.</p>
+  <a class="btn btn-main" href="#oferta" data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
+  <div class="micro"><span><svg><use href="#ck"/></svg>Pagamento único</span><span><svg><use href="#ck"/></svg>Acesso imediato</span></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>© 2026 Orçamento na Hora · Todos os direitos reservados</p>
+  <p>Os documentos gerados são orçamentos e não substituem faturas certificadas.</p>
+  <p><a href="#">Termos</a> · <a href="#">Privacidade</a></p>
+</div></footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="p"><b>19 €</b><small>pagamento único</small></div>
+  <a class="btn btn-main" href="#oferta" tabindex="-1">Quero a app<svg><use href="#arrow"/></svg></a>
+</div>
+
+<script>
+/* avisos sincronizados com o vídeo */
+{const v=document.getElementById('demo'),fp=document.querySelector('.f-pdf'),fw=document.querySelector('.f-wa');
+ const sync=()=>{const t=v.currentTime;fp.classList.toggle("on",t>16.1);fw.classList.toggle("on",t>17.2)};
+ if(v){v.addEventListener('timeupdate',sync);v.addEventListener('error',()=>{fp.classList.add('on');fw.classList.add('on')});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();fp.classList.add('on');fw.classList.add('on')}}}
+/* link do checkout Hotmart — preencher */
+const CHECKOUT_URL='';
+document.querySelectorAll('[data-checkout]').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL+location.search;else a.addEventListener('click',e=>{e.preventDefault();alert('Checkout ainda não ligado.')})});
+document.documentElement.classList.add('js');
+/* revelar ao rolar */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+/* barra fixa: aparece depois do primeiro botão, some quando um botão principal está visível */
+const st=document.getElementById('sticky'),ctas=[...document.querySelectorAll('[data-cta]')],vis=new Set();let passed=false;
+const first=ctas[0];
+const upd=()=>{passed=first.getBoundingClientRect().bottom<0;const on=passed&&vis.size===0;st.classList.toggle('show',on);st.setAttribute('aria-hidden',!on);st.querySelector('a').tabIndex=on?0:-1};
+const io2=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);upd()}),{threshold:0});
+ctas.forEach(c=>io2.observe(c));
+addEventListener('scroll',upd,{passive:true});
+</script>
+</body>
+</html>
