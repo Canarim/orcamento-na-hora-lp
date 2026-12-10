@@ -461,6 +461,16 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e
 ctas.forEach(c=>io2.observe(c));
 addEventListener('scroll',upd,{passive:true});
 </script>
-<script>(function(){var r=document.getElementById('waRail');if(!r)return;var d=r.parentNode.querySelectorAll('.dots i');r.addEventListener('scroll',function(){var f=r.querySelectorAll('figure'),c=r.scrollLeft+r.clientWidth/2,b=0,m=1e9;f.forEach(function(x,i){var k=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(k<m){m=k;b=i}});d.forEach(function(x,i){x.classList.toggle('on',i===b)})},{passive:true})})();</script>
+<script>(function(){var r=document.getElementById('waRail');if(!r)return;var d=r.parentNode.querySelectorAll('.dots i'),f=r.querySelectorAll('figure'),cur=0,t=null,parado=false,vis=false;
+function atual(){var c=r.scrollLeft+r.clientWidth/2,b=0,m=1e9;f.forEach(function(x,i){var k=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(k<m){m=k;b=i}});return b}
+function marca(i){d.forEach(function(x,j){x.classList.toggle('on',j===i)})}
+function ir(i){var x=f[i];r.scrollTo({left:x.offsetLeft-(r.clientWidth-x.offsetWidth)/2,behavior:'smooth'})}
+function anda(){if(parado||!vis||r.scrollWidth<=r.clientWidth+4)return;cur=(atual()+1)%f.length;ir(cur)}
+function liga(){clearInterval(t);t=setInterval(anda,3200)}
+r.addEventListener('scroll',function(){marca(atual())},{passive:true});
+['touchstart','pointerdown','wheel'].forEach(function(ev){r.addEventListener(ev,function(){parado=true;clearTimeout(r._v);r._v=setTimeout(function(){parado=false;liga()},6000)},{passive:true})});
+d.forEach(function(x,i){x.style.cursor='pointer';x.addEventListener('click',function(){ir(i)})});
+if('IntersectionObserver'in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(r)}else vis=true;
+liga()})();</script>
 </body>
 </html>
