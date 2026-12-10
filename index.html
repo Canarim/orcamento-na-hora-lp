@@ -412,8 +412,8 @@ footer a{color:#AAB7CB}
  if(v){v.addEventListener('timeupdate',sync);v.addEventListener('error',()=>{fp.classList.add('on');fw.classList.add('on')});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();fp.classList.add('on');fw.classList.add('on')}}}
 /* link do checkout Hotmart — preencher */
-const CHECKOUT_URL='';
-document.querySelectorAll('[data-checkout]').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL+location.search;else a.addEventListener('click',e=>{e.preventDefault();alert('Checkout ainda não ligado.')})});
+const CHECKOUT_URL='https://pay.hotmart.com/U108892253S?checkoutMode=10';
+document.querySelectorAll('[data-checkout]').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL+(location.search?(CHECKOUT_URL.includes('?')?'&':'?')+location.search.slice(1):'');else a.addEventListener('click',e=>{e.preventDefault();alert('Checkout ainda não ligado.')})});
 document.documentElement.classList.add('js');
 /* revelar ao rolar */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
