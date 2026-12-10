@@ -249,6 +249,24 @@ footer a{color:#AAB7CB}
 @media(max-width:380px){.float{font-size:12px;padding:9px 10px}.float .ic{width:30px;height:30px}.f-wa{max-width:180px}}
 .reveal{opacity:1}
 @media (prefers-reduced-motion:no-preference){.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.js .reveal.in{opacity:1;transform:none}}
+.wa{background:var(--navy);color:#fff;overflow:hidden}
+.wa .eyebrow{color:var(--orange)}.wa .lead{color:#C9D2E0}
+.wa .head{text-align:center;max-width:640px;margin:0 auto}
+.wa h2{margin:12px 0 10px}
+.wa .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,36px);max-width:980px;margin:44px auto 0;padding:0 0 8px}
+.wa figure{margin:0;text-align:center}
+.wa figure img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 44px rgba(0,0,0,.45))}
+.wa figcaption{margin-top:14px;font-size:14px;font-weight:700;color:#fff}
+.wa figcaption span{display:block;font-weight:600;color:#AEB9CB;font-size:13px}
+.wa .dots{display:none}
+@media (max-width:760px){
+ .wa .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:32px -20px 0;padding:0 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .wa .rail::-webkit-scrollbar{display:none}
+ .wa figure{flex:0 0 74%;scroll-snap-align:center}
+ .wa .dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+ .wa .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .2s,width .2s}
+ .wa .dots i.on{background:var(--orange);width:22px;border-radius:4px}
+}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -343,6 +361,17 @@ fbq('init','1492718679663334');fbq('track','PageView');
   </div>
 </div></section>
 
+<section class="wa"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Direto para o WhatsApp</span><h2>O cliente recebe na hora. E responde.</h2>
+    <p class="lead">Fazes o orçamento na obra e envias antes de ligar a carrinha. Quem responde primeiro fica com o trabalho.</p></div>
+  <div class="rail" id="waRail">
+    <figure class="reveal"><img src="img/wa-1.webp" alt="Conversa de WhatsApp: orçamento de pintura enviado ao cliente às 9:47, com resposta às 10:12" loading="lazy" width="600" height="1245"><figcaption>Pintura de apartamento T2<span>Enviado às 9:47 · resposta às 10:12</span></figcaption></figure>
+    <figure class="reveal"><img src="img/wa-2.webp" alt="Conversa de WhatsApp: orçamento de remodelação de casa de banho enviado às 14:22, com resposta às 14:57" loading="lazy" width="600" height="1245"><figcaption>Remodelação de casa de banho<span>Enviado às 14:22 · resposta às 14:57</span></figcaption></figure>
+    <figure class="reveal"><img src="img/wa-3.webp" alt="Conversa de WhatsApp: orçamento de reparação de telhado enviado às 17:16, com resposta às 17:41" loading="lazy" width="600" height="1245"><figcaption>Reparação de telhado<span>Enviado às 17:16 · resposta às 17:41</span></figcaption></figure>
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</div></section>
+
 <section class="feat"><div class="wrap">
   <span class="eyebrow">Tudo o que precisas</span><h2>Simples para quem está na obra. Completo como um escritório.</h2>
   <div class="bento">
@@ -432,5 +461,6 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e
 ctas.forEach(c=>io2.observe(c));
 addEventListener('scroll',upd,{passive:true});
 </script>
+<script>(function(){var r=document.getElementById('waRail');if(!r)return;var d=r.parentNode.querySelectorAll('.dots i');r.addEventListener('scroll',function(){var f=r.querySelectorAll('figure'),c=r.scrollLeft+r.clientWidth/2,b=0,m=1e9;f.forEach(function(x,i){var k=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(k<m){m=k;b=i}});d.forEach(function(x,i){x.classList.toggle('on',i===b)})},{passive:true})})();</script>
 </body>
 </html>
