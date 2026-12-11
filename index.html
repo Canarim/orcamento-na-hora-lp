@@ -308,7 +308,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
     <div class="float f-wa"><span class="ic"><svg><use href="#wa"/></svg></span><div><b>Carla Santos</b><small>“Aceito! Quando podem começar?”</small></div></div>
   </div>
   <div class="hero-cta">
-      <a class="btn btn-main btn-block" href="https://pay.hotmart.com/U108892253S" data-checkout data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-main btn-block" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
       <div class="micro"><span><svg><use href="#ck"/></svg>Pagamento único</span><span><svg><use href="#ck"/></svg>Sem mensalidades</span><span><svg><use href="#ck"/></svg>Garantia de 15 dias</span></div>
     </div>
 
@@ -404,7 +404,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
         <div class="now">19<sup>€</sup></div>
         <div class="per">Menos do que uma hora do teu trabalho</div>
       </div>
-      <a class="btn btn-main btn-block" href="https://pay.hotmart.com/U108892253S" data-checkout data-cta>Quero o Orçamento na Hora<svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-main btn-block" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta>Quero o Orçamento na Hora<svg><use href="#arrow"/></svg></a>
       <div class="guar"><div class="seal"><span><b>15</b>DIAS</span></div><p><strong>Garantia de 15 dias.</strong> Experimenta a app. Se não for para ti, pedes o reembolso e recebes o valor de volta.</p></div>
     </div>
   </div>
@@ -425,7 +425,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
 <section class="final"><div class="wrap">
   <h2>O teu próximo orçamento já pode sair assim.</h2>
   <p class="lead">Começa hoje por 19 €, pagos uma única vez. Tens 15 dias de garantia.</p>
-  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S" data-checkout data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
+  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
   <div class="micro"><span><svg><use href="#ck"/></svg>Pagamento único</span><span><svg><use href="#ck"/></svg>Acesso imediato</span></div>
 </div></section>
 
@@ -437,7 +437,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="p"><b>19 €</b><small>pagamento único</small></div>
-  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S" data-checkout tabindex="-1">Quero a app<svg><use href="#arrow"/></svg></a>
+  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout tabindex="-1">Quero a app<svg><use href="#arrow"/></svg></a>
 </div>
 
 <script>
@@ -447,7 +447,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
  if(v){v.addEventListener('timeupdate',sync);v.addEventListener('error',()=>{fp.classList.add('on');fw.classList.add('on')});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();fp.classList.add('on');fw.classList.add('on')}}}
 /* link do checkout Hotmart — preencher */
-const CHECKOUT_URL='https://pay.hotmart.com/U108892253S';
+const CHECKOUT_URL='https://pay.hotmart.com/U108892253S?checkoutMode=10';
 document.querySelectorAll('[data-checkout]').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL+(location.search?(CHECKOUT_URL.includes('?')?'&':'?')+location.search.slice(1):'');else a.addEventListener('click',e=>{e.preventDefault();alert('Checkout ainda não ligado.')})});
 document.documentElement.classList.add('js');
 /* revelar ao rolar */
