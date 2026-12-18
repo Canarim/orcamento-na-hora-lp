@@ -267,6 +267,50 @@ footer a{color:#AAB7CB}
  .wa .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .2s,width .2s}
  .wa .dots i.on{background:var(--orange);width:22px;border-radius:4px}
 }
+/* 18/12: botão principal do hero maior e mais destacado, sem seta */
+.hero-cta .btn-hero{min-height:74px;padding:0 24px;border-radius:22px;font-size:20px;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#FF7E2E 0%,#F26A1B 55%,#E25A0C 100%);
+  box-shadow:0 16px 34px -10px rgba(242,106,27,.75),0 0 0 4px rgba(242,106,27,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.hero-cta .btn-hero:hover{background:linear-gradient(180deg,#F5761F 0%,#E25A0C 100%)}
+@media(max-width:380px){.hero-cta .btn-hero{font-size:18.5px}}
+/* 18/12: preço riscado no bloco de preço */
+.price .de{color:var(--muted);font-weight:700;font-size:16px;margin-bottom:2px}
+.price .de s{text-decoration-thickness:2px;text-decoration-color:#C0392B}
+/* 18/12: primeiro mockup (hero) maior */
+.hero .stage{max-width:470px;padding:0}
+.hero .stage .phone{width:100%;max-width:350px}
+@media(min-width:960px){
+  .hero .stage{max-width:480px;justify-self:center;width:100%}
+  .hero .stage .phone{width:80%;max-width:370px}
+}
+/* 18/12: CTAs no estilo do hero, sem seta, com pulso suave e preço riscado */
+.btn-main{position:relative;overflow:hidden;border-radius:22px;
+  background:linear-gradient(180deg,#FF7E2E 0%,#F26A1B 55%,#E25A0C 100%);
+  box-shadow:0 14px 30px -10px rgba(242,106,27,.72),inset 0 1px 0 rgba(255,255,255,.32)}
+.btn-main:hover{background:linear-gradient(180deg,#F5761F 0%,#E25A0C 100%)}
+.btn-main .cta-old{font-size:.8em;font-weight:700;opacity:.82;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.9);margin:0 2px 0 1px}
+.btn-main .cta-sep{opacity:.7;font-weight:700;margin:0 2px}
+.hero-cta .btn-hero{flex-wrap:wrap;gap:4px 8px}
+.final .btn{flex-wrap:wrap;gap:4px 8px}
+@media(max-width:380px){.hero-cta .btn-hero,.final .btn{font-size:18px}}
+.sticky .p s{display:block;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration-thickness:1.5px;text-decoration-color:#C0392B;line-height:1.1}
+.sticky .btn{border-radius:18px}
+@media (prefers-reduced-motion:no-preference){
+  .btn-main{animation:cta-pulse 2.4s ease-in-out infinite}
+  .btn-main::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+    background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.28) 50%,transparent 100%);
+    transform:translateX(-160%) skewX(-18deg);animation:cta-shine 4.2s ease-in-out infinite}
+  .btn-main:hover{animation-play-state:paused;transform:translateY(-1px) scale(1.02)}
+  .btn-main:active{animation-play-state:paused;transform:scale(.985)}
+}
+@keyframes cta-pulse{
+  0%,100%{transform:scale(1);box-shadow:0 14px 30px -10px rgba(242,106,27,.72),0 0 0 0 rgba(242,106,27,.42),inset 0 1px 0 rgba(255,255,255,.32)}
+  50%{transform:scale(1.018);box-shadow:0 16px 34px -10px rgba(242,106,27,.8),0 0 0 11px rgba(242,106,27,0),inset 0 1px 0 rgba(255,255,255,.32)}
+}
+@keyframes cta-shine{
+  0%{transform:translateX(-160%) skewX(-18deg)}
+  35%,100%{transform:translateX(320%) skewX(-18deg)}
+}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var L=function(){t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};var I=function(){(f.requestIdleCallback||function(c){setTimeout(c,1)})(L,{timeout:2500})};b.readyState==='complete'?I():f.addEventListener('load',I)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -299,8 +343,8 @@ fbq('init','1492718679663334');fbq('track','PageView');
 <section class="hero" aria-label="Apresentação"><div class="wrap">
   <div class="hero-copy">
     <span class="tag">Para pedreiros, pintores, eletricistas <b>e mais</b></span>
-    <h1>Orçamentos profissionais em <em>2 minutos</em>, no telemóvel.</h1>
-    <p class="lead">Tocas nos trabalhos, a app faz as contas e o IVA, e o cliente recebe um PDF com o teu nome pelo WhatsApp.</p>
+    <h1>Quem demora a enviar o orçamento <em>perde a obra.</em></h1>
+    <p class="lead">Faz um PDF profissional no telemóvel em 2 minutos, com mão de obra, materiais e IVA certo, e envia pelo WhatsApp na hora.</p>
   </div>
   <div class="stage">
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.8c1.3 0 2.4.5 3.3 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.3 1.4C5.6 6.8 6.7 6.3 8 6.3zm0 3.8c.5 0 .9.2 1.3.5L8 12 6.7 10.6c.4-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="#fff" opacity=".5"/></svg></span></div><i class="island"></i><video id="demo" autoplay muted loop playsinline preload="auto" poster="img/app-demo-poster.webp" aria-label="Demonstração da app: criar um orçamento e enviar o PDF"><source src="img/app-demo.mp4" type="video/mp4"></video></div></div>
@@ -308,7 +352,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
     <div class="float f-wa"><span class="ic"><svg><use href="#wa"/></svg></span><div><b>Carla Santos</b><small>“Aceito! Quando podem começar?”</small></div></div>
   </div>
   <div class="hero-cta">
-      <a class="btn btn-main btn-block" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-main btn-block btn-hero" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta><span>Quero a app por</span> <s class="cta-old">39,90 €</s> <span>19 €</span></a>
       <div class="micro"><span><svg><use href="#ck"/></svg>Pagamento único</span><span><svg><use href="#ck"/></svg>Sem mensalidades</span><span><svg><use href="#ck"/></svg>Garantia de 15 dias</span></div>
     </div>
 
@@ -322,11 +366,11 @@ fbq('init','1492718679663334');fbq('track','PageView');
 </ul></div></div>
 
 <section class="pains"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">O problema</span><h2>Fazer bem a obra já não chega para ganhar o cliente.</h2>
-  <p class="lead">O cliente pede vários orçamentos e muitas vezes fica com quem responde primeiro e passa mais confiança.</p></div>
+  <div class="head reveal"><span class="eyebrow">O problema</span><h2>Trabalhar bem não chega quando o outro responde primeiro.</h2>
+  <p class="lead">O cliente pede três orçamentos. Quem manda um preço solto dois dias depois perde a obra, mesmo sendo melhor profissional.</p></div>
   <div class="pain-grid">
     <div class="pain reveal"><span class="n">1</span><div><h3>Orçamento só à noite</h3><p>Depois de um dia inteiro de obra, ainda tens de fazer contas no caderno. O cliente espera dois ou três dias.</p></div></div>
-    <div class="pain reveal"><span class="n">2</span><div><h3>Papel rabiscado ou mensagem solta</h3><p>Um valor atirado no WhatsApp parece improviso. O cliente desconfia e vai pedir mais orçamentos.</p></div></div>
+    <div class="pain reveal"><span class="n">2</span><div><h3>Preço atirado no WhatsApp.</h3><p>Mandar só o valor numa mensagem dá aspeto amador. O cliente regateia ou fecha com quem lhe enviou tudo discriminado.</p></div></div>
     <div class="pain reveal"><span class="n">3</span><div><h3>Contas e IVA à mão</h3><p>Esqueces um material ou enganas-te no IVA, e o lucro da obra perde-se nos pormenores.</p></div></div>
   </div>
   <p class="turn reveal">Com o Orçamento na Hora, o orçamento sai antes de voltares para a carrinha. Com o teu nome, as contas certas e o IVA certo.</p>
@@ -350,7 +394,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
 
 <section class="example"><div class="wrap">
   <div class="paper reveal"><img src="img/pdf-orcamento.webp" alt="Exemplo de orçamento em PDF para remodelação de casa de banho" loading="lazy" width="1400" height="1187"><span class="stamp"><svg><use href="#ck"/></svg>Gerado pela app</span></div>
-  <div class="reveal"><span class="eyebrow">O que o cliente recebe</span><h2>Um orçamento que ajuda a fechar negócio.</h2>
+  <div class="reveal"><span class="eyebrow">O que o cliente recebe</span><h2>Um PDF que justifica o teu preço sem discussões.</h2>
     <p class="lead">Exemplo de um PDF gerado pela app para uma remodelação de casa de banho.</p>
     <ul class="checks">
       <li><span class="ck"><svg><use href="#ck"/></svg></span><div><b>O teu nome e logótipo no topo</b><span>NIF, contactos e alvará, se tiveres.</span></div></li>
@@ -381,12 +425,12 @@ fbq('init','1492718679663334');fbq('track','PageView');
     <div class="cell c2 reveal"><span class="ico"><svg><use href="#percent"/></svg></span><h3>IVA sem dores de cabeça</h3><p>Escolhes o regime e a app explica quando se aplica.</p><div class="ivas"><span>23%</span><span>6%</span><span>Autoliquidação</span><span>Art. 53.º</span></div></div>
     <div class="cell c3 reveal"><span class="ico"><svg><use href="#gift"/></svg></span><h3>Vários ofícios no mesmo orçamento</h3><p>Pedreiro, pintura e eletricidade juntos, cada um com os seus trabalhos.</p></div>
     <div class="cell c4 reveal"><span class="ico"><svg><use href="#chart"/></svg></span><h3>Sabes quanto vais faturar</h3><p>Aceites, em aberto e taxa de aceitação de cada mês, no ecrã inicial.</p></div>
-    <div class="cell c5 reveal"><span class="ico"><svg><use href="#phone"/></svg></span><h3>Sem instalar nada da loja</h3><p>Abres o link no telemóvel e pões no ecrã inicial. Funciona em iPhone e Android.</p></div>
+    <div class="cell c5 reveal"><span class="ico"><svg><use href="#phone"/></svg></span><h3>Funciona no teu telemóvel</h3><p>Usa direto no telemóvel, em iPhone e Android.</p></div>
   </div>
 </div></section>
 
 <section class="offer" id="oferta"><div class="wrap">
-  <div class="head"><span class="eyebrow">Acesso vitalício</span><h2>Paga-se com o primeiro orçamento aceite.</h2><p class="lead">Sem mensalidades e sem créditos por pedido. Pagas uma vez e é teu.</p></div>
+  <div class="head"><span class="eyebrow">Acesso vitalício</span><h2>Paga-se com o primeiro orçamento aceite.</h2><p class="lead">Uma única obra fechada paga a app logo no primeiro dia.</p></div>
   <div class="card reveal">
     <div class="bar"><img src="logo.svg" alt=""><div><b>Orçamento na Hora</b><small>App completa · iPhone e Android</small></div></div>
     <div class="body">
@@ -395,16 +439,17 @@ fbq('init','1492718679663334');fbq('track','PageView');
         <li><svg><use href="#ck"/></svg><span><b>Envio direto pelo WhatsApp</b></span></li>
         <li><svg><use href="#ck"/></svg><span><b>IVA calculado</b> no regime que escolheres</span></li>
         <li><svg><use href="#ck"/></svg><span><b>Clientes e resumo do mês</b> sempre organizados</span></li>
-        <li><svg><use href="#ck"/></svg><span><b>Sem instalar nada da loja</b>, abre no navegador</span></li>
+        <li><svg><use href="#ck"/></svg><span><b>Usa direto no telemóvel</b>, em iPhone e Android</span></li>
         <li class="bonus"><svg><use href="#gift"/></svg><span><em>BÓNUS</em><b>Tabela de trabalhos para 8 ofícios</b>, pronta a usar com os teus preços</span></li>
         <li class="bonus"><svg><use href="#gift"/></svg><span><em>BÓNUS</em><b>Condições de pagamento prontas</b>: 50/50, por fases ou no fim</span></li>
       </ul>
       <div class="price">
         <div class="old">Pagamento único, acesso para sempre</div>
+        <div class="de">De <s>39,90 €</s> por</div>
         <div class="now">19<sup>€</sup></div>
         <div class="per">Menos do que uma hora do teu trabalho</div>
       </div>
-      <a class="btn btn-main btn-block" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta>Quero o Orçamento na Hora<svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-main btn-block" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta>Quero o Orçamento na Hora</a>
       <div class="guar"><div class="seal"><span><b>15</b>DIAS</span></div><p><strong>Garantia de 15 dias.</strong> Experimenta a app. Se não for para ti, pedes o reembolso e recebes o valor de volta.</p></div>
     </div>
   </div>
@@ -414,7 +459,7 @@ fbq('init','1492718679663334');fbq('track','PageView');
 <section class="faq"><div class="wrap">
   <span class="eyebrow">Perguntas frequentes</span><h2>Antes de comprares</h2>
   <details class="q"><summary>Preciso de perceber de tecnologia?</summary><p>Não. Se usas o WhatsApp, usas a app. Na primeira entrada há um passo a passo de 2 minutos que te mostra tudo.</p></details>
-  <details class="q"><summary>Funciona no meu telemóvel?</summary><p>Sim, em iPhone e Android. Abres o link no navegador e adicionas ao ecrã inicial, como um atalho.</p></details>
+  <details class="q"><summary>Funciona no meu telemóvel?</summary><p>Sim. Funciona em iPhone e Android.</p></details>
   <details class="q"><summary>É uma mensalidade?</summary><p>Não. Pagas 19 € uma vez e tens acesso para sempre, com orçamentos ilimitados.</p></details>
   <details class="q"><summary>Faço vários ofícios. Dá para tudo?</summary><p>Dá. Escolhes todos os ofícios que fazes e podes juntar trabalhos de pedreiro, pintura e eletricidade no mesmo orçamento.</p></details>
   <details class="q"><summary>E o IVA? Estou isento.</summary><p>Escolhes o regime em cada orçamento: 23%, 6% para remodelações de habitação, autoliquidação, isenção pelo artigo 53.º ou sem IVA. Em caso de dúvida sobre qual se aplica a ti, confirma com o teu contabilista.</p></details>
@@ -423,9 +468,9 @@ fbq('init','1492718679663334');fbq('track','PageView');
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>O teu próximo orçamento já pode sair assim.</h2>
-  <p class="lead">Começa hoje por 19 €, pagos uma única vez. Tens 15 dias de garantia.</p>
-  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta>Quero a app por 19 €<svg><use href="#arrow"/></svg></a>
+  <h2>Não percas a próxima obra por falta de um orçamento à altura.</h2>
+  <p class="lead">Paga 19 € uma única vez, usa no telemóvel hoje mesmo e tens 15 dias de garantia.</p>
+  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout data-cta><span>Quero a app por</span> <s class="cta-old">39,90 €</s> <span>19 €</span></a>
   <div class="micro"><span><svg><use href="#ck"/></svg>Pagamento único</span><span><svg><use href="#ck"/></svg>Acesso imediato</span></div>
 </div></section>
 
@@ -436,8 +481,8 @@ fbq('init','1492718679663334');fbq('track','PageView');
 </div></footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <div class="p"><b>19 €</b><small>pagamento único</small></div>
-  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout tabindex="-1">Quero a app<svg><use href="#arrow"/></svg></a>
+  <div class="p"><s>39,90 €</s><b>19 €</b><small>pagamento único</small></div>
+  <a class="btn btn-main" href="https://pay.hotmart.com/U108892253S?checkoutMode=10" data-checkout tabindex="-1">Quero a app</a>
 </div>
 
 <script>
